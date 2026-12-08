@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenPC</title>
+<style>
+:root{--bg:#0a0708;--card:#120d0f;--line:#2a1f22;--red:#ff2a2a;--txt:#fff;--mut:#9a9093;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(900px 500px at 85% 20%,#2a0a0e55,transparent),var(--bg);color:var(--txt);font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);height:70px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:100%}
+.logo{font-weight:900;font-size:26px;letter-spacing:0}.logo span{color:var(--red)}
+.burger{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#1a1214;color:#fff;font-size:20px;cursor:pointer}
+.hero{padding:42px 0 50px}
+.eyebrow{color:var(--red);font-weight:800;font-size:14px;letter-spacing:2px;margin-bottom:12px}
+h1{font-size:clamp(52px,9vw,68px);font-weight:900;line-height:1}
+h2.sub{color:var(--red);font-size:clamp(26px,5vw,36px);font-weight:900;margin:8px 0 18px}
+.desc{font-size:14px;color:#ddd;margin-bottom:24px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:0 18px;height:44px;border-radius:9px;border:1px solid var(--line);background:#161012;color:#fff;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn.red{background:var(--red);border-color:var(--red)}
+.quick{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0c0809;padding:10px 0}
+.quick .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.q{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.q i{font-style:normal;font-size:26px}.q b{font-size:12px;display:block}.q small{font-size:10px;color:var(--mut)}
+.sec{padding:36px 0 60px}
+.tag{color:var(--red);font-size:11px;font-weight:800;letter-spacing:2px}
+h3{font-size:24px;margin:6px 0 4px}.sec p.s{font-size:11px;color:var(--mut);margin-bottom:12px}
+.box{border:1px solid var(--line);border-radius:12px;background:#0d0809;padding:12px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:12px}
+.tab{height:72px;border-radius:9px;border:1px solid var(--line);background:#120d0f;color:#fff;cursor:pointer;font-size:12px;font-weight:800;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px}
+.tab small{font-size:9px;color:var(--mut);font-weight:400}
+.tab.on{border-color:var(--red);background:#3a0d12;box-shadow:0 0 0 1px var(--red) inset}.tab.on small{color:#ff6b6b}
+.panel{display:grid;grid-template-columns:1fr 410px;gap:20px;border:1px solid var(--line);border-radius:10px;padding:16px;background:#0f0a0b}
+@media(max-width:900px){.panel{grid-template-columns:1fr}}
+.badge{display:inline-block;color:var(--red);border:1px solid #6b1a22;background:#2a0c10;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:1px}
+.panel h4{font-size:24px;margin:12px 0 6px;font-weight:900}
+.panel .s2{font-size:11px;color:var(--mut);margin-bottom:14px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:16px}
+.info div{border:1px solid var(--line);border-radius:8px;padding:12px;background:#120d0f}
+.info small{font-size:9px;color:var(--mut);letter-spacing:1.5px;font-weight:800;display:block;margin-bottom:6px}.info b{font-size:11px}
+.btn.sm{height:36px;font-size:11px;padding:0 12px}
+.right{border-left:1px solid var(--line);padding-left:20px}
+@media(max-width:900px){.right{border:0;padding:0}}
+.right>small{font-size:10px;color:var(--mut);letter-spacing:2px;font-weight:800}
+.pick{display:flex;gap:14px;align-items:center;margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:10px;background:#120d0f}
+.pick .ic{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;background:#1a1214}
+.pick b{font-size:14px}.pick p{font-size:10px;color:var(--mut);margin-top:4px}
+.hint{font-size:10px;color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:14px;background:#120d0f}
+.fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#0c0809e6}
+.fab button{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:#1a1214;color:#fff;cursor:pointer}
+.fab button:first-child{color:#4da3ff;border-color:#4da3ff}
+/* ===== Liquid Glass depth ===== */
+body{background:#07050a;position:relative;overflow-x:hidden}
+.blobs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.blobs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:fl 14s ease-in-out infinite alternate;translate:calc(var(--px,0)*var(--d)*1px) calc(var(--py,0)*var(--d)*1px);transition:translate .4s cubic-bezier(.2,.8,.2,1)}
+.blobs i:nth-child(1){--d:50;width:520px;height:520px;background:#ff1f3d;top:-120px;right:-80px}
+.blobs i:nth-child(2){--d:-35;width:420px;height:420px;background:#ff7a1a;top:520px;left:-140px;opacity:.45;animation-delay:-5s}
+.blobs i:nth-child(3){--d:25;width:480px;height:480px;background:#6a1bff;bottom:-160px;right:20%;opacity:.4;animation-delay:-9s}
+@keyframes fl{to{transform:translateY(-40px) scale(1.12)}}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(10,7,10,.45);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:inset 0 -1px 0 rgba(255,255,255,.1),0 10px 30px rgba(0,0,0,.35)}
+h1{text-shadow:0 1px 0 #fff3,0 4px 0 #0006,0 20px 50px rgba(255,31,61,.35)}
+h2.sub{text-shadow:0 0 30px rgba(255,42,42,.55)}
+.quick{background:transparent;border-color:rgba(255,255,255,.08)}
+.box,.panel,.q,.tab,.btn,.pick,.hint,.info div,.fab,.burger{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.04),inset 0 0 18px rgba(255,255,255,.03),0 18px 40px -14px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.35)}
+.box{border-radius:26px;padding:14px}
+.panel{border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.015))}
+.q,.tab,.pick,.btn,.info div,.hint{border-radius:18px}
+.q,.tab,.pick,.btn{position:relative;overflow:hidden;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.9,.3,1.3),box-shadow .35s,background .3s}
+.q::after,.tab::after,.pick::after,.btn::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 60%)}
+.q:hover,.tab:hover,.pick:hover,.btn:hover{transform:perspective(700px) translateY(-4px) scale(1.025) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 28px 50px -12px rgba(0,0,0,.8),0 0 30px rgba(255,42,42,.12)}
+.q:hover::after,.tab:hover::after,.pick:hover::after,.btn:hover::after{opacity:1}
+.btn:active,.tab:active{transform:scale(.96)}
+.btn.red{background:linear-gradient(180deg,rgba(255,90,90,.95),rgba(220,20,40,.9));border-color:rgba(255,160,160,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 16px rgba(120,0,15,.35),0 12px 30px -6px rgba(255,42,42,.6)}
+.tab.on{background:linear-gradient(160deg,rgba(255,60,70,.38),rgba(255,42,42,.1));border-color:rgba(255,120,120,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1px rgba(255,42,42,.5),0 14px 36px -8px rgba(255,42,42,.65)}
+.badge{background:rgba(255,42,42,.18);border-color:rgba(255,120,120,.45);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.right{border-left-color:rgba(255,255,255,.1)}
+.fab{border-radius:24px}.fab button{border-radius:14px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}.fab button:hover{transform:scale(1.12) translateY(-2px)}
+.rv{opacity:0;transform:translateY(30px) scale(.97);filter:blur(8px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1),filter .8s}
+.rv.in{opacity:1;transform:none;filter:none}
+#cfg,#fps,#tv,#cmp{scroll-margin-top:90px}
+select{height:44px;border-radius:14px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:0 12px;font-size:14px;flex:1;min-width:200px}select option{background:#1a1214}
+.row2{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.cr{display:flex;align-items:center;gap:14px;padding:12px 8px;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}.cr small{width:56px;color:var(--red);font-weight:800;font-size:10px;letter-spacing:1.5px}.cr span{flex:1}
+.cr a{color:#fff;text-decoration:none;font-size:11px;font-weight:700;padding:7px 12px;border-radius:12px;background:rgba(255,42,42,.5);border:1px solid rgba(255,140,140,.5)}
+.tot{display:flex;justify-content:space-between;padding:14px 8px 4px;font-size:15px}.tot b{color:var(--red)}
+.fpsn{font-size:14px;color:var(--mut);margin-bottom:10px}.fpsn b{font-size:52px;color:#fff;font-weight:900}
+.bar{height:12px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#ff7a1a,#ff2a2a);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.res{font-size:14px;line-height:1.6;margin-bottom:16px;padding:14px;border-radius:16px;background:rgba(255,255,255,.05)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}td{padding:11px 8px;border-bottom:1px solid rgba(255,255,255,.08)}td:first-child{color:var(--mut);width:110px}
+:root{--bg:#050b18;--card:#0b1730;--line:#1b2f52}
+body{background:#050b18}header{background:rgba(5,11,24,.5)}
+.blobs i:nth-child(1){background:#ff2a3d}.blobs i:nth-child(2){background:#38bdf8;opacity:.5}.blobs i:nth-child(3){background:#1d6bff;opacity:.5}
+.logo{color:#38bdf8}.tag,.cr small{color:#38bdf8}
+h1{text-shadow:0 1px 0 #fff3,0 4px 0 #0006,0 20px 50px rgba(56,189,248,.4)}
+h2.sub{color:#38bdf8;text-shadow:0 0 30px rgba(56,189,248,.5)}
+.tab.on{background:linear-gradient(160deg,rgba(56,189,248,.4),rgba(29,107,255,.12));border-color:rgba(125,211,252,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1px rgba(56,189,248,.5),0 14px 36px -8px rgba(56,189,248,.6)}.tab.on small{color:#bae6fd}
+.bar i{background:linear-gradient(90deg,#38bdf8,#ff2a2a)}
+.sl{display:grid;grid-template-columns:minmax(300px,1fr) 1.5fr;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px -16px rgba(0,0,0,.8)}
+@media(max-width:900px){.sl{grid-template-columns:1fr}}
+.sl-l{padding:32px;background:linear-gradient(160deg,#0f2f66,#0a1d3f)}.sl-l .k{color:#7dd3fc;letter-spacing:3px;font-weight:800;font-size:12px}
+.big{font-size:96px;font-weight:900;line-height:1;margin:14px 0 22px}.big span{font-size:22px;font-weight:800;color:#bae6fd;margin-left:10px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:9px;outline:none;background:linear-gradient(90deg,#38bdf8 var(--pct,80%),rgba(255,255,255,.18) var(--pct,80%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:6px solid #38bdf8;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:6px solid #38bdf8;cursor:pointer}
+.tk{display:flex;justify-content:space-between;font-size:12px;color:#7dd3fc;margin:12px 0 18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.chips button{padding:9px 14px;border-radius:20px;border:1px solid rgba(125,211,252,.4);background:rgba(255,255,255,.06);color:#fff;font-weight:700;font-size:12px;cursor:pointer}.chips button.on{background:#38bdf8;color:#04121f;border-color:#38bdf8}
+.sl-r{padding:24px;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03));backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.sl-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.sl-h h4{font-size:20px}.sl-h small{color:var(--mut);font-size:12px}
+.arr button{width:40px;height:40px;border-radius:50%;margin-left:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:18px}.arr button:disabled{opacity:.3;cursor:default}
+.pcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.pc{display:flex;gap:12px;padding:14px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.th{width:92px;height:92px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:36px;background:linear-gradient(135deg,#0f2f66,#38bdf8 150%)}
+.pc b{display:block;font-size:14px;margin:4px 0}.pc em{font-style:normal;font-size:11px;color:var(--mut);display:block}.pc .pr{color:#ff4d5e;font-weight:900;font-size:17px;margin-top:8px}.pc s{font-size:11px;color:var(--mut)}
+.nb{display:inline-block;font-size:10px;font-weight:800;padding:3px 8px;border-radius:10px;background:rgba(255,42,42,.2);color:#ff9aa4}
+.top{border-radius:26px;padding:28px;background:linear-gradient(135deg,#6a0d22,#2a0510);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 24px 60px -16px rgba(0,0,0,.8)}
+.top h3{font-size:32px;font-weight:900;margin:0}.top p{color:#ffd9de;font-size:14px;margin-top:6px}.top .hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.gl{height:2px;background:linear-gradient(90deg,transparent,#f5b942,transparent);margin-bottom:20px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 10px}.rail::-webkit-scrollbar{display:none}
+.pd{flex:0 0 236px;scroll-snap-align:start;background:#fff;color:#1a1a2e;border-radius:14px;padding:12px;position:relative;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .3s cubic-bezier(.2,.9,.3,1.3)}.pd:hover{transform:translateY(-6px)}
+.pd .dc{position:absolute;left:12px;top:12px;background:#c8102e;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;z-index:1}
+.pd .rk{position:absolute;right:12px;top:12px;font-weight:800;font-size:14px;padding:5px 12px;border-radius:14px;background:#fde8ea;color:#444;z-index:1}.pd .rk.r1{background:#f5c15a}.pd .rk.r2{background:#dfe6ee}.pd .rk.r3{background:#f0b58a}
+.pd .im{height:190px;display:grid;place-items:center}.pd .im svg{width:80%;height:90%}
+.pd small{color:#667;font-size:10px;font-weight:800;letter-spacing:1.5px}.pd h5{font-size:14px;line-height:1.4;margin:6px 0 12px;min-height:40px;font-weight:700}
+.pd .ft{display:flex;justify-content:space-between;align-items:flex-end}.pd s{font-size:12px;color:#889;display:block}.pd .pp{color:#c8102e;font-weight:900;font-size:19px}
+.pd .cb{width:40px;height:40px;border-radius:10px;border:0;background:#fde8ea;cursor:pointer;font-size:18px;color:#c8102e}
+@media(prefers-reduced-motion:reduce){.blobs i{animation:none}.rv{opacity:1;transform:none;filter:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="blobs"><i></i><i></i><i></i></div>
+<header><div class="wrap"><div class="logo">Open<span>PC</span></div><button class="burger">☰</button></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="eyebrow">🔥 OpenPC • BUILD PC GIÁ RẺ</div>
+<h1>BUILD PC</h1>
+<h2 class="sub">RÕ TIỀN • RÕ HIỆU NĂNG</h2>
+<p class="desc">Chọn ngân sách → xem cấu hình → kiểm tra linh kiện → xem link mua.</p>
+<div class="btns"><button class="btn red" onclick="go('cfg')">🖥 Xem cấu hình</button><button class="btn" onclick="go('fps')">🎮 Tính FPS</button><button class="btn" onclick="go('tv')">🪄 Tư vấn</button><button class="btn" onclick="go('cmp')">⚔️ So sánh</button></div>
+</div></section>
+<div class="quick"><div class="wrap">
+<div class="q"><i>💰</i><div><b>Chọn theo tiền</b><small>PC 1–8 triệu</small></div></div>
+<div class="q"><i>🎮</i><div><b>Tính FPS</b><small>Ước tính game</small></div></div>
+<div class="q"><i>🪄</i><div><b>Tư vấn PC</b><small>Chọn theo nhu cầu</small></div></div>
+<div class="q"><i>⚔️</i><div><b>So sánh PC</b><small>Đặt 2 cấu hình</small></div></div>
+</div></div>
+<section class="sec"><div class="wrap">
+<div class="tag">OpenPC • CHỌN CẤU HÌNH</div>
+<h3>Chọn PC theo ngân sách</h3>
+<p class="s">Chọn mức tiền để xem các cấu hình phù hợp.</p>
+<div class="box">
+<div class="tabs" id="tabs"></div>
+<div class="panel">
+<div>
+<span class="badge">ĐƯỢC CHỌN</span>
+<h4 id="t">PC 7 TRIỆU</h4>
+<div class="s2">1 cấu hình được tự động gom theo mức giá.</div>
+<div class="info"><div><small>NGÂN SÁCH</small><b id="b"></b></div><div><small>PHONG CÁCH</small><b id="p"></b></div><div><small>GỢI Ý</small><b id="g"></b></div></div>
+<div class="btns"><button class="btn red sm" id="v">Xem pc 7 triệu →</button><button class="btn sm">Tư vấn</button></div>
+</div>
+<div class="right"><small>OpenPC PICK</small>
+<div class="pick"><div class="ic">🖥</div><div><b id="t2">PC 7 TRIỆU</b><p>1 cấu hình được tự động gom theo mức giá.</p></div></div>
+<div class="hint">💡 Chưa biết chọn mức nào? Dùng <b>Tư vấn PC</b>.</div></div>
+</div>
+</div>
+</div></section>
+<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="top"><div class="hd"><div><h3>TOP SẢN PHẨM BÁN CHẠY</h3><p>10 sản phẩm giá tốt, bán chạy nhất trong tháng.</p></div><div class="arr"><button id="tl">‹</button><button id="tr">›</button></div></div><div class="gl"></div><div class="rail" id="rail"></div></div></div></section>
+<section class="sec" style="padding-bottom:0"><div class="wrap">
+<div class="tag">OpenPC • NGÂN SÁCH</div><h3>Chọn bộ PC theo ngân sách</h3><p class="s">Kéo thanh trượt để xem các bộ PC phù hợp.</p>
+<div class="sl"><div class="sl-l"><small class="k">NGÂN SÁCH CỦA BẠN</small><div class="big"><b id="sv">100</b><span>triệu</span></div><input type="range" id="sr" min="1" max="120" value="100"><div class="tk"><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span><span>120</span></div><div class="chips" id="sc"></div><p style="color:#cfe9ff;font-size:13px;line-height:1.6">Kéo thanh trượt để đổi ngân sách. Bên phải là các bộ có giá không vượt quá <b id="sv2">100</b> triệu.</p></div>
+<div class="sl-r"><div class="sl-h"><div><h4 id="sh"></h4><small>Sắp xếp từ gần mức bạn chọn nhất</small></div><div class="arr"><button id="sbp">‹</button><button id="sbn">›</button></div></div><div class="pcs" id="spc"></div></div></div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap">
+<div id="cfg"><div class="tag">OpenPC • CẤU HÌNH</div><h3 id="cfgT">Cấu hình PC 7 triệu</h3><p class="s">Bấm “Mua” để mở link tìm linh kiện trên Shopee.</p><div class="box"><div id="cfgL"></div><div class="tot"><span>Tổng dự kiến</span><b id="cfgS"></b></div></div></div>
+<div id="fps" style="margin-top:44px"><div class="tag">OpenPC • TÍNH FPS</div><h3>Ước tính FPS</h3><p class="s">Số liệu ước tính ở 1080p, chỉ mang tính tham khảo.</p><div class="box"><div class="row2"><select id="fG"></select><select id="fT"></select></div><div class="fpsn"><b id="fN">0</b> FPS</div><div class="bar"><i id="fB"></i></div></div></div>
+<div id="tv" style="margin-top:44px"><div class="tag">OpenPC • TƯ VẤN</div><h3>Tư vấn PC theo nhu cầu</h3><p class="s">Chọn nhu cầu và ngân sách để nhận gợi ý.</p><div class="box"><div class="row2"><select id="vP"><option value="2">Văn phòng / học online</option><option value="3">Game eSports (LoL, Valorant, CS2)</option><option value="6">Game nặng (GTA V, Cyberpunk)</option><option value="6">Đồ họa / dựng video cơ bản</option></select><select id="vB"><option value="2">Dưới 3 triệu</option><option value="4">3 – 5 triệu</option><option value="6">5 – 7 triệu</option><option value="7" selected>Trên 7 triệu</option></select></div><div class="res" id="vR"></div><button class="btn red" id="vG">Xem cấu hình này →</button></div></div>
+<div id="cmp" style="margin-top:44px"><div class="tag">OpenPC • SO SÁNH</div><h3>So sánh 2 cấu hình</h3><p class="s">Chọn 2 mức tiền để so sánh.</p><div class="box"><div class="row2"><select id="cA"></select><select id="cB"></select></div><div id="cT" style="overflow-x:auto"></div></div></div>
+</div></section>
+</main>
+<div class="fab"><button onclick="scrollTo({top:0,behavior:'smooth'})">↑</button><button onclick="scrollTo({top:0})">⌂</button></div>
+<script>
+const D=[[1,'Tiết kiệm','1.231.000đ','Tiết kiệm','Học tập, web, giải trí nhẹ'],[2,'Văn phòng','2.150.000đ','Văn phòng','Làm việc, học online ổn định'],[3,'Gaming nhẹ','3.290.000đ','Gaming nhẹ','Chơi game eSports nhẹ'],[4,'Cân bằng','4.380.000đ','Cân bằng','Cân bằng giá và hiệu năng'],[5,'Gaming+','5.420.000đ','Gaming+','Chơi game 1080p mượt'],[6,'Gaming mạnh','6.540.000đ','Gaming mạnh','Game nặng, đồ họa cơ bản'],[7,'Gaming hiệu năng','7.831.000đ','Gaming hiệu năng','Ưu tiên hiệu năng và khả năng chơi game']];
+const tabs=document.getElementById('tabs');
+function sel(n){const d=D[n-1];
+document.querySelectorAll('.tab').forEach((e,i)=>e.classList.toggle('on',i==n-1));
+t.textContent=t2.textContent='PC '+n+' TRIỆU';b.textContent=d[2];p.textContent=d[3];g.textContent=d[4];v.textContent='Xem pc '+n+' triệu →'}
+D.forEach(d=>{const e=document.createElement('button');e.className='tab';e.innerHTML=d[0]+' TRIỆU<small>'+d[1]+'</small>';e.onclick=()=>sel(d[0]);tabs.appendChild(e)});
+/* tính năng */
+const P=[['Intel Pentium G6405','UHD 610 (onboard)','8GB DDR4 2666','SSD 128GB'],['Intel Core i3-10105','UHD 630 (onboard)','8GB DDR4 3200','SSD 256GB'],['Intel Core i3-12100F','GTX 1050 Ti 4GB','16GB DDR4 3200','SSD 256GB'],['Ryzen 5 5500','RX 6500 XT 4GB','16GB DDR4 3200','SSD 512GB'],['Ryzen 5 5600','RTX 3050 6GB','16GB DDR4 3200','SSD 512GB'],['Ryzen 5 5600','RX 6600 8GB','16GB DDR4 3200','SSD 512GB'],['Ryzen 5 5600','RTX 3060 12GB','16GB DDR4 3200','SSD 512GB NVMe']];
+const S=[1,2,3.5,5,6.5,8,9.5],GM={'Valorant':420,'LoL':380,'CS2':260,'GTA V':170,'Fortnite':150,'Cyberpunk 2077':85};
+const $=i=>document.getElementById(i),go=i=>$(i).scrollIntoView({behavior:'smooth',block:'start'});
+const opt=(el,a,v)=>{el.innerHTML=a.map((x,i)=>'<option value="'+(i+1)+'">'+x+'</option>').join('');el.value=v};
+const TN=D.map(d=>'PC '+d[0]+' triệu – '+d[1]);
+opt($('fG'),Object.keys(GM),1);opt($('fT'),TN,7);opt($('cA'),TN,5);opt($('cB'),TN,7);
+function rc(n){const p=P[n-1],L=['CPU','GPU','RAM','SSD'];$('cfgT').textContent='Cấu hình PC '+n+' triệu';$('cfgS').textContent=D[n-1][2];
+$('cfgL').innerHTML=p.map((x,i)=>'<div class="cr"><small>'+L[i]+'</small><span>'+x+'</span><a target="_blank" rel="noopener" href="https://shopee.vn/search?keyword='+encodeURIComponent(x)+'">Mua</a></div>').join('')}
+function cf(){const g=Object.keys(GM)[$('fG').value-1],f=Math.round(GM[g]*S[$('fT').value-1]/10);$('fN').textContent=f;$('fB').style.width=Math.min(100,f/240*100)+'%'}
+$('fG').onchange=$('fT').onchange=cf;cf();
+let rec=7;function tv(){const need=+$('vP').value,cap=+$('vB').value;rec=Math.min(need,cap);$('vR').innerHTML='Gợi ý: <b>PC '+rec+' triệu</b> ('+D[rec-1][1]+') – '+P[rec-1][0]+' + '+P[rec-1][1]+'.'+(cap<need?'<br>Ngân sách hơi thấp so với nhu cầu, nên tăng thêm nếu có thể.':'')}
+$('vP').onchange=$('vB').onchange=tv;tv();$('vG').onclick=()=>{sel(rec);go('cfg')};
+function cc(){const a=+$('cA').value,b=+$('cB').value,r=[['Ngân sách',D[a-1][2],D[b-1][2]],['CPU',P[a-1][0],P[b-1][0]],['GPU',P[a-1][1],P[b-1][1]],['RAM',P[a-1][2],P[b-1][2]],['SSD',P[a-1][3],P[b-1][3]],['Hiệu năng',S[a-1]+'/10',S[b-1]+'/10']];$('cT').innerHTML='<table>'+r.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+x[2]+'</td></tr>').join('')+'</table>'}
+$('cA').onchange=$('cB').onchange=cc;cc();
+const _s=sel;sel=function(n){_s(n);rc(n)};v.onclick=()=>go('cfg');
+const fm=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' đ';
+const PCS=D.map((d,i)=>['PC '+d[0]+' triệu · '+P[i][0],P[i][1]+' · '+P[i][2]+' · '+P[i][3],parseInt(d[2].replace(/\./g,''))]).concat([['PC Gaming i5-12400F · RTX 3060','16GB · SSD 512GB · 600W',12900000],['PC Gaming R5 7600 · RTX 4060','16GB DDR5 · SSD 512GB · 650W',15900000],['PC Gaming i5-14400F · RTX 4060 Ti','16GB · SSD 1TB · 650W',19500000],['PC Gaming R5 7500F · RTX 4060 Ti','16GB DDR5 · SSD 512GB',24900000],['PC Gaming Ultra 5 · RTX 5060 Ti','16GB DDR5 · SSD 1TB',28500000],['PC Gaming i7-13700F · RTX 4070','32GB DDR5 · SSD 1TB',32900000],['PC Gaming R7 7800X3D · RTX 4070 Super','32GB DDR5 · SSD 1TB · 750W',38900000],['PC Streaming i7-14700K · RTX 4070','32GB · SSD 1TB · 750W',45900000],['PC Gaming R7 9700X · RTX 5070','32GB DDR5 · SSD 1TB',52900000],['PC Đồ họa R9 · RTX 4080 Super','64GB · SSD 2TB · 850W',58900000],['PC AI Ultra 7 · RTX 5070 Ti','32GB · SSD 1TB · 850W',89490000],['PC Workstation i9 · RTX 5080','64GB · SSD 2TB · 1000W',98900000]]);
+const pcSvg=p=>{const c=['#38bdf8','#ff2a3d','#a855f7','#22d3ee','#f97316'][Math.floor(p/1e6)%5],f=y=>`<circle cx="50" cy="${y}" r="13" fill="none" stroke="${c}" stroke-width="3"/><circle cx="50" cy="${y}" r="4" fill="${c}"/><path d="M50 ${y-11}v22M39 ${y}h22" stroke="${c}" stroke-width="1.5" opacity=".6"/>`;return `<svg viewBox="0 0 100 100" width="100%" height="100%"><defs><linearGradient id="g${p}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2a4d"/><stop offset="1" stop-color="#070d1c"/></linearGradient></defs><rect x="25" y="6" width="50" height="86" rx="7" fill="url(#g${p})" stroke="${c}" stroke-opacity=".8" stroke-width="1.5"/><rect x="29" y="10" width="42" height="78" rx="4" fill="#050914" opacity=".85"/>${f(28)}${f(60)}<rect x="31" y="77" width="38" height="5" rx="2.5" fill="${c}"/><rect x="31" y="92" width="6" height="4" fill="#334"/><rect x="63" y="92" width="6" height="4" fill="#334"/></svg>`};
+let sPg=0;
+const IC={m:c=>`<svg viewBox="0 0 100 100"><path d="M50 8c-16 0-24 12-24 30v26c0 18 10 28 24 28s24-10 24-28V38C74 20 66 8 50 8z" fill="#1a1a24"/><path d="M50 8v34" stroke="#444" stroke-width="2"/><rect x="46" y="18" width="8" height="14" rx="4" fill="${c}"/><path d="M34 78c8 8 24 8 32 0" stroke="${c}" stroke-width="3" fill="none"/></svg>`,h:c=>`<svg viewBox="0 0 100 100"><path d="M22 58V50a28 28 0 0 1 56 0v8" stroke="#2a2a35" stroke-width="7" fill="none"/><rect x="14" y="54" width="18" height="28" rx="8" fill="#1a1a24"/><rect x="68" y="54" width="18" height="28" rx="8" fill="#1a1a24"/><circle cx="23" cy="68" r="4" fill="${c}"/><circle cx="77" cy="68" r="4" fill="${c}"/><path d="M23 82q0 10 20 10" stroke="#333" stroke-width="3" fill="none"/></svg>`,k:c=>`<svg viewBox="0 0 100 100"><rect x="4" y="28" width="92" height="48" rx="6" fill="#1a1a24"/>${[0,1,2,3].map(r=>[...Array(12)].map((_,i)=>`<rect x="${9+i*7.2}" y="${33+r*10.5}" width="5.6" height="8" rx="1.5" fill="${c}" opacity="${.45+((i+r)%3)*.25}"/>`).join('')).join('')}</svg>`,a:c=>`<svg viewBox="0 0 100 100"><rect x="12" y="8" width="7" height="84" rx="3" fill="#2a2a35"/><path d="M16 32L50 42L76 28" stroke="#444" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="72" y="12" width="14" height="32" rx="3" fill="#1a1a24" stroke="${c}" stroke-width="2"/><circle cx="16" cy="32" r="5" fill="${c}"/></svg>`};
+const TP=[['m','CHUỘT PC','Chuột Gaming RGB 6400 DPI USB',375000,420000,'#f5c518'],['h','TAI NGHE','Tai nghe Gaming RGB 7.1',325000,380000,'#ff2a3d'],['k','BÀN PHÍM PC','Bàn phím cơ RGB 75% Hotswap',690000,890000,'#38bdf8'],['k','BÀN PHÍM PC','Bàn phím cơ TKL Brown Switch',449000,550000,'#22d3ee'],['a','GIÁ TREO ĐƠN','Giá treo màn hình 17 - 32 inch',355000,550000,'#ff2a3d'],['m','CHUỘT PC','Chuột không dây Bluetooth 2.4G',199000,250000,'#38bdf8'],['h','TAI NGHE','Tai nghe Over-ear Bass có Mic',259000,320000,'#a855f7'],['k','BÀN PHÍM PC','Bàn phím cơ Full-size Blue Switch',520000,650000,'#f97316'],['a','GIÁ TREO ĐÔI','Giá treo 2 màn hình 17 - 27 inch',590000,790000,'#22d3ee'],['m','CHUỘT PC','Chuột Gaming Ultralight 58g',420000,520000,'#ff2a3d']];
+$('rail').innerHTML=TP.map((x,i)=>'<div class="pd"><span class="dc">-'+Math.round((1-x[3]/x[4])*100)+'%</span><span class="rk r'+(i+1)+'">'+(i<3?'🏆 ':'')+(i+1)+'</span><div class="im">'+IC[x[0]](x[5])+'</div><small>'+x[1]+'</small><h5>'+x[2]+'</h5><div class="ft"><div><s>'+fm(x[4])+'</s><span class="pp">'+fm(x[3])+'</span></div><button class="cb">🛒</button></div></div>').join('');
+$('rail').onclick=e=>{const b=e.target.closest('.cb');if(!b)return;b.textContent='✓';setTimeout(()=>b.textContent='🛒',1200)};
+$('tl').onclick=()=>$('rail').scrollBy({left:-250,behavior:'smooth'});$('tr').onclick=()=>$('rail').scrollBy({left:250,behavior:'smooth'});
+function sl(){const b=+$('sr').value;$('sr').style.setProperty('--pct',((b-1)/119*100)+'%');$('sv').textContent=$('sv2').textContent=b;
+document.querySelectorAll('#sc button').forEach(x=>x.classList.toggle('on',+x.dataset.v===b));
+const L=PCS.filter(x=>x[2]<=b*1e6).sort((a,c)=>c[2]-a[2]),mp=Math.max(0,Math.ceil(L.length/4)-1);sPg=Math.min(sPg,mp);
+$('sh').textContent=L.length+' bộ PC trong tầm '+b+' triệu';
+$('spc').innerHTML=L.slice(sPg*4,sPg*4+4).map((x,i)=>'<div class="pc"><div class="th">'+pcSvg(x[2])+'</div><div>'+(!sPg&&!i?'<span class="nb">Gần ngân sách nhất</span>':'')+'<b>'+x[0]+'</b><em>'+x[1]+'</em><div class="pr">'+fm(x[2])+'</div><s>'+fm(Math.round(x[2]*1.07/1000)*1000)+'</s></div></div>').join('')||'<p class="s">Chưa có bộ PC ở mức này.</p>';
+$('sbp').disabled=sPg<=0;$('sbn').disabled=sPg>=mp}
+[10,20,30,50,100].forEach(v=>{const c=document.createElement('button');c.dataset.v=v;c.textContent=v+' triệu';c.onclick=()=>{$('sr').value=v;sPg=0;sl()};$('sc').appendChild(c)});
+$('sr').oninput=()=>{sPg=0;sl()};$('sbp').onclick=()=>{sPg--;sl()};$('sbn').onclick=()=>{sPg++;sl()};sl();
+['cfg','fps','tv','cmp'].forEach((id,i)=>{const q=document.querySelectorAll('.q')[i];q.style.cursor='pointer';q.onclick=()=>go(id)});
+document.querySelector('.btns .btn.sm:last-child').onclick=()=>go('tv');
+sel(7);
+/* depth: parallax + tilt + reveal */
+const R=document.documentElement;
+addEventListener('pointermove',e=>{R.style.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(3));R.style.setProperty('--py',(e.clientY/innerHeight-.5).toFixed(3))});
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.q,.tab,.pick,.btn');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--ry',((x-.5)*10).toFixed(1)+'deg');c.style.setProperty('--rx',((.5-y)*10).toFixed(1)+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.q,.tab,.pick,.btn');if(c){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
+const io=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.hero .wrap>*,.q,.sec .wrap>*').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%5)*70+'ms';io.observe(e)});
+</script>
+</body>
+</html>
